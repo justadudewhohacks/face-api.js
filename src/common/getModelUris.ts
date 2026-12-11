@@ -18,13 +18,18 @@ export function getModelUris(uri: string | undefined, defaultModelName: string) 
   uri = uri.replace(protocol, '');
 
   const parts = uri.split('/').filter(s => s)
+  const isManifest = uri.endsWith('.json')
 
-  const manifestFile = uri.endsWith('.json')
+  const manifestFile = isManifest
     ? parts[parts.length - 1]
     : defaultManifestFilename
 
-  let modelBaseUri = protocol + (uri.endsWith('.json') ? parts.slice(0, parts.length - 1) : parts).join('/')
+  let modelBaseUri = protocol + (isManifest ? parts.slice(0, parts.length - 1) : parts).join('/')
   modelBaseUri = uri.startsWith('/') ? `/${modelBaseUri}` : modelBaseUri
+
+  if (isManifest && !modelBaseUri) {
+    return { modelBaseUri: '.', manifestUri: manifestFile }
+  }
 
   return {
     modelBaseUri,

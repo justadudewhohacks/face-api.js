@@ -49,6 +49,14 @@ describe('getModelUris', () => {
     expect(result.modelBaseUri).toEqual('path/to/modelfiles')
   })
 
+  it('keeps a bare manifest filename and its shards relative to the current directory', () => {
+    const uri = 'model-weights_manifest.json'
+    const result = getModelUris(uri, FAKE_DEFAULT_MODEL_NAME)
+
+    expect(result.manifestUri).toEqual(uri)
+    expect(result.modelBaseUri).toEqual('.')
+  })
+
   it('returns uris, given manifest uri, leading slash preserved', () => {
     const uri = '/path/to/modelfiles/model-weights_manifest.json'
     const result = getModelUris(uri, FAKE_DEFAULT_MODEL_NAME)
